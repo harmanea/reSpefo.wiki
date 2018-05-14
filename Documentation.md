@@ -1,15 +1,18 @@
 # User documentation for the program reSpefo (v0.5.5)
 
 All the program's functionality can be accessed through the menu in top-left corner:
+* File
 
-    • File
-        ◦ Import
-        ◦ Export
-        ◦ Quit
-          
-    • Tools
-        ◦ Rectify
-        ◦ Measure RV
+   → Import
+
+   → Export
+
+   → Quit
+* Tools
+
+   → Rectify
+
+   → Measure RV
 
 The currently supported file formats are FITS – Flexible Image Transport System (.fts, .fits, .fit) and ASCII plain-text (.txt, no file extension). In the future, the old Spefo formats will be supported as well (.uui, .rui).
 
@@ -19,7 +22,7 @@ Movement in the chart is done with the following keys:
 * **arrow up / ‘w’** → move up
 * **arrow left / ‘a’** → move left
 * **arrow right / ‘d’** → move right
-* **arrow down / ‘s’** → move left
+* **arrow down / ‘s’** → move down
 * **‘+’** → zoom in
 * **‘-’** → zoom out
 * **numpad 8 / ‘8’** → zoom in y-axis
