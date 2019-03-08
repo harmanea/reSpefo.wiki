@@ -12,26 +12,37 @@ All the program's functionality can be accessed through the menu in top-left cor
 
    → Rectify
 
+   → Clear Cosmics
+
    → Measure RV
 
-The currently supported file formats are FITS – Flexible Image Transport System (.fts, .fits, .fit) and ASCII plain-text (.txt, no file extension). In the future, the old Spefo formats will be supported as well (.uui, .rui).
+   → RV Results
+* Extra
+
+   → Chiron to Ascii
+
+   → Extract FITS Header
+
+The currently supported file formats are FITS – Flexible Image Transport System (.fts, .fits, .fit) and ASCII plain-text (.txt, .ascii, no file extension). In the future, the old Spefo formats will be supported as well (.uui, .rui).
 
 ## Import (Ctrl + I)
 A file selection dialog opens after selecting this option. The user shall select the spectrum file to be imported. When confirmed, the program will attempt to load the file. If it fails to do so, a dialog informing about the situation will be displayed. If the import is successful the spectrum is displayed in a line chart.
 Movement in the chart is done with the following keys:
-* **arrow up / ‘w’** → move up
-* **arrow left / ‘a’** → move left
-* **arrow right / ‘d’** → move right
-* **arrow down / ‘s’** → move down
-* **‘+’** → zoom in
-* **‘-’** → zoom out
-* **numpad 8 / ‘8’** → zoom in y-axis
-* **numpad 2 / ‘2’** → zoom out y-axis
-* **numpad 6 / ‘6’** → zoom in  x-axis
-* **numpad 4 / ‘4’** → zoom out x-axis
-* **space** → adjust the view so that the whole spectrum is visible
+* **Arrow Up / ‘w’** → move up
+* **Arrow Left / ‘a’** → move left
+* **Arrow Right / ‘d’** → move right
+* **Arrow Down / ‘s’** → move down
+* **‘+’ / Ctrl + Mouse Wheel Up** → zoom in
+* **‘-’ / Ctrl + Mouse Wheel Down** → zoom out
+* **Numpad 8 / ‘8’** → zoom in y-axis
+* **Numpad 2 / ‘2’** → zoom out y-axis
+* **Numpad 6 / ‘6’** → zoom in  x-axis
+* **Numpad 4 / ‘4’** → zoom out x-axis
+* **Space** → adjust the view so that the whole spectrum is visible
+* **Click and Drag** → move around
+* **Ctrl + Click and Drag** → draw a selection box and zoom into it
 ## Export (Ctrl + E)
-If there is a spectrum loaded, a file selection dialog opens and the user is prompted to choose the save destination. Then the program attempts to save the spectrum at the specified location. The file format is determined based on the chosen file extension. If an error occurs during the saving process or there is no spectrum currently loaded a dialog informing about the problem is displayed.
+If there is a spectrum loaded, a file selection dialog opens and the user is prompted to choose the save destination. Then the program attempts to save the spectrum at the specified location. The file format is determined based on the chosen file extension. If an error occurs during the saving process or there is no spectrum currently loaded a dialog informing about the problem is displayed. If there is a file with the same name, a dialog opens to confirm overwriting the original file.
 
 Note: This function is available all the time but it might not make sense to use it in some situations (for example in the middle of rectification).
 ## Quit (Ctrl + Q)
@@ -41,10 +52,10 @@ The way rectification works is that the user places rectification points in the 
 
 When this option is selected, the program's behavior is similar to the function **Import**. In addition, two initial rectification points are created or points are transferred from the previous rectification (if there was any). One of the points is always considered to be active and is displayed in a different color.
 Movement in the chart is similar to the one described in the function **Import**. Other additional control elements are:
-* **insert** → a new point is added in the center of the view (and is selected as active)
-* **mouse double-click** → a new point is added at the cursor location (and is selected as active)
-* **delete** → the active point is deleted (unless it is the last one)
-* **mouse drag** → when holding and dragging the mouse a selection box appears, when released if there is a point in the box, it is selected as the new active point (or the left-most one if there are more points)
+* **Insert** → a new point is added in the center of the view (and is selected as active)
+* **Mouse Click** → a new point is added at the cursor location (and is selected as active)
+* **Delete** → the active point is deleted (unless it is the last one)
+* **Mouse Drag** → when holding and dragging the mouse a selection box appears, when released if there is a point in the box, it is selected as the new active point (or the left-most one if there are more points)
 * **‘i’** → move the active point up
 * **‘j’** → move the active point left
 * **‘k’** → move the active point down
@@ -53,7 +64,7 @@ Movement in the chart is similar to the one described in the function **Import**
 * **‘m’** → change the active point to the one to the right if there is any (this also moves the view so that the new point is in the center but only if it wasn’t visible before)
 * **‘p’** → moves the view so that the active point is in the center
 * **Ctrl + X** → a confirmation dialog opens and if confirmed all the rectification points are deleted and two new ones are created (as if the rectification just started) – this is useful if points were transferred from a previous rectification but are not wanted
-* **Enter** → the spectrum is rectified and displayed as if it was just loaded. Note: this does NOT save the file yet, it must be saved using the function **Export**. By pressing the **Backspace** key, the rectification is revoked and the program returns to the state before pressing **Enter**.
+* **Enter** → the spectrum is rectified and displayed as if it was just loaded. Press Enter again to confirm and save the spectrum (as in the Export function). Press Esc to go back to rectification.
 ## MeasureRV (Ctrl + M)
 Two file selection dialogs open. The first one prompts to select a .stl file with the measurement points and the other one prompts to select a spectrum file to measure. If both files are successfully loaded, the measurement starts.
 
