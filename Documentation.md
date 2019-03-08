@@ -16,7 +16,7 @@ All the program's functionality can be accessed through the menu in top-left cor
 
    → Measure RV
 
-   → RV Results
+   → RV Result
 * Extra
 
    → Chiron to Ascii
@@ -41,12 +41,15 @@ Movement in the chart is done with the following keys:
 * **Space** → adjust the view so that the whole spectrum is visible
 * **Click and Drag** → move around
 * **Ctrl + Click and Drag** → draw a selection box and zoom into it
+
 ## Export (Ctrl + E)
 If there is a spectrum loaded, a file selection dialog opens and the user is prompted to choose the save destination. Then the program attempts to save the spectrum at the specified location. The file format is determined based on the chosen file extension. If an error occurs during the saving process or there is no spectrum currently loaded a dialog informing about the problem is displayed. If there is a file with the same name, a dialog opens to confirm overwriting the original file.
 
 Note: This function is available all the time but it might not make sense to use it in some situations (for example in the middle of rectification).
+
 ## Quit (Ctrl + Q)
 A confirmation dialog opens. If confirmed, the program is terminated. Otherwise it returns to it’s previous state.
+
 ## Rectify (Ctrl + R)
 The way rectification works is that the user places rectification points in the chart defining the continuum. The program models and displays the continuum in real-time using hermite polynomials. When confirmed, the flux values of the original spectrum are divided by the values defined by the continuum, therefore transforming them into relative values.
 
@@ -64,13 +67,26 @@ Movement in the chart is similar to the one described in the function **Import**
 * **‘m’** → change the active point to the one to the right if there is any (this also moves the view so that the new point is in the center but only if it wasn’t visible before)
 * **‘p’** → moves the view so that the active point is in the center
 * **Ctrl + X** → a confirmation dialog opens and if confirmed all the rectification points are deleted and two new ones are created (as if the rectification just started) – this is useful if points were transferred from a previous rectification but are not wanted
-* **Enter** → the spectrum is rectified and displayed as if it was just loaded. Press Enter again to confirm and save the spectrum (as in the Export function). Press Esc to go back to rectification.
+* **Enter** → the spectrum is rectified and displayed as if it was just loaded. Press **Enter** again to confirm and save the spectrum (as in the **Export** function). Press **Esc** to go back to rectification.
+
 ## MeasureRV (Ctrl + M)
-Two file selection dialogs open. The first one prompts to select a .stl file with the measurement points and the other one prompts to select a spectrum file to measure. If both files are successfully loaded, the measurement starts.
+A file dialog opens where the user specifies which spectrum and .stl files are to be used. There are two lists of .stl files. The first one should be used for all regular measurements, the second one for corrections. The user can also choose to specify the rv step taken by a single button press.
 
-One by one the measurement points defined in the .stl file are displayed. Movement in the chart is done in a similar way as described in the function **Import** with the exception of **left** and **right arrow**s (and **‘a’** and **‘d’**) which move the mirrored line. This can also be done by dragging with the mouse. When the user is satisfied with the mirrored line position it is confirmed with the **Enter** key. That opens up a dialog window prompting for the measurement category which has to be a valid integer and an optional comment. If confirmed, the measurement is saved and the view moves to the next point. If canceled, the measurement isn’t saved and the view stays at the same point. The keys **‘m’**  and **‘n’** move the view to the previous or next point respectively (if possible) without saving any measurements. The **Backspace** key deletes the last measurement and moves the view one point back (if possible). When the last point is measured or skipped, the whole spectrum is displayed with points showing measurement points locations. By pressing **Enter**, the measurements are confirmed and saved into a .rv  file. Afterwards the program asks if the user wants to measure another spectrum. If confirmed the same .stl file is used and next measurement starts. Otherwise the user will be prompted to select a new .stl file the next time this function is selected.
+When confirmed, the program will try to load all provided files and display an error message if it fails. If the program fails to find information about rv correction from the spectrum file header, it will display a new dialog asking the user to specify it manually. This can be skipped.
 
-Note: This function is in active development and will most likely be changed soon.
+After the dialogs, a special interface appears. On the left side, a part of the spectrum is displayed. This is where the user measures the middle of the line. That is done by moving the blue mirrored part of the spectrum to it's appropriate place using the **Left and Right Arrows**, **‘a’** and **‘d’** or using **Mouse Drag**. Other controls work similarly as described in the function **Import**. The result is saved using **Enter** or **Insert**. That opens up a dialog window prompting for the measurement category which has to be a valid integer and an optional comment. Correction measurements have their category pre-filled. A measurement can be skipped using **Esc**.
+
+On the right side, there are two lists. The top one corresponds to valid measurements from the provided .stl files. This list can be used to browse through them. The bottom list corresponds to results. By clicking on one of them, they can be edited and saved using **Enter** or saved as a different result using **Insert**. They can also be deleted using **Del** or **Backspace**. Under the lists there is a label showing the rv step. It can be changed in a dialog opened by pressing the button next to the label similarly to the first dialog.
+
+When the last point is measured, the whole spectrum is displayed with points showing measurement points locations. By pressing **Enter**, the results are confirmed and saved into a .rvr  file. This can also be done using the button on the bottom right.
+
+## RV Results
+
+## Chiron to Ascii
+
+## Extract FITS header
+
+
 ## Notes
 * The movement sensitivity depends on the zoom level. If you want to be more precise, it is advisable to zoom in. It is useful to zoom out if you want to move faster.
 * The program might write debugging output in the console. These aren’t meant for the user and shall be ignored. 
