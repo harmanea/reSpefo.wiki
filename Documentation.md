@@ -16,7 +16,7 @@ All the program's functionality can be accessed through the menu in top-left cor
 
    → Measure RV
 
-   → RV Result
+   → RV Results
 * Extra
 
    → Chiron to Ascii
@@ -80,14 +80,21 @@ On the right side, there are two lists. The top one corresponds to valid measure
 
 When the last point is measured, the whole spectrum is displayed with points showing measurement points locations. By pressing **Enter**, the results are confirmed and saved into a .rvr  file. This can also be done using the button on the bottom right.
 
-## RV Results
+## RV Results (Ctrl + T)
+This function serves to create an overall result table from measurements gathered using the **Measure RV** function. In a dialog the user selects a .lst file with a table of spectra. When a valid file is selected, it is loaded and the table underneath is populated with it's entries. If it isn't a valid file, the field is marked red.
+
+Some .lst files contain corresponding file names and some don't. If they do the table is populated with the correct file names and the program will attempt to find them in the same directory. If it doesn't succeed, the field is marked red. The user can manually select the file by double-clicking the cell, pressing **Enter** when the row is selected or by pressing the **Select file** button. File name can be cleared by pressing **Del** or the **Remove file** button.
+
+If the files in a project are named using an incrementing number in their file name, then the first one can be selected and using the **Fill below** button, the program will automatically fill in the rest of the table.
+(e.g. abc001.fits, abc002.fits, ...)
 
 ## Chiron to Ascii
+This is a special function that converts chiron FITS spectra to Ascii format and extracts their header to a .header file.
 
 ## Extract FITS header
-
+This function extracts the FITS file header and prints it to a .header file.
 
 ## Notes
 * The movement sensitivity depends on the zoom level. If you want to be more precise, it is advisable to zoom in. It is useful to zoom out if you want to move faster.
-* The program might write debugging output in the console. These aren’t meant for the user and shall be ignored. 
+* The program might write debugging output in the console. These aren’t meant for the user and shall be ignored.
 * All functions are still in active development and might change and crash unexpectedly.
