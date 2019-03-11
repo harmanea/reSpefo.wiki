@@ -1,4 +1,4 @@
-# User documentation for the program reSpefo (v0.5.5)
+# User documentation for the program reSpefo (v0.8.4)
 
 All the program's functionality can be accessed through the menu in top-left corner:
 * File
@@ -89,10 +89,12 @@ If the files in a project are named using an incrementing number in their file n
 (e.g. abc001.fits, abc002.fits, ...)
 
 ## Chiron to Ascii
-This is a special function that converts chiron FITS spectra to Ascii format and extracts their header to a .header file.
+This is a special function that converts Chiron FITS spectra to Ascii format and extracts their header.
+
+It is meant for a very limited use case, use with caution.
 
 ## Extract FITS header
-This function extracts the FITS file header and prints it to a .header file.
+This function extracts the FITS file header and prints it to a .header file that can be easily viewed in a text editor.
 
 ## Notes
 * The movement sensitivity depends on the zoom level. If you want to be more precise, it is advisable to zoom in. It is useful to zoom out if you want to move faster.
