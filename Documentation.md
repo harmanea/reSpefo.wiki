@@ -53,12 +53,11 @@ A confirmation dialog opens. If confirmed, the program is terminated. Otherwise 
 ## Rectify (Ctrl + R)
 The way rectification works is that the user places rectification points in the chart defining the continuum. The program models and displays the continuum in real-time using hermite polynomials. When confirmed, the flux values of the original spectrum are divided by the values defined by the continuum, therefore transforming them into relative values.
 
-When this option is selected, the program's behavior is similar to the function **Import**. In addition, two initial rectification points are created or points are transferred from the previous rectification (if there was any). One of the points is always considered to be active and is displayed in a different color.
+When this option is selected, the program's behavior is similar to the function **Import**. In addition, two initial rectification points are created or points are transferred from the previous rectification (if there was any). One of the points is always considered to be active and is displayed in a different color. If a mouse moves, then the closest point to it is selected as the active one.
 Movement in the chart is similar to the one described in the function **Import**. Other additional control elements are:
 * **Insert** → a new point is added in the center of the view (and is selected as active)
 * **Mouse Click** → a new point is added at the cursor location (and is selected as active)
 * **Delete** → the active point is deleted (unless it is the last one)
-* **Mouse Drag** → when holding and dragging the mouse a selection box appears, when released if there is a point in the box, it is selected as the new active point (or the left-most one if there are more points)
 * **‘i’** → move the active point up
 * **‘j’** → move the active point left
 * **‘k’** → move the active point down
@@ -69,12 +68,17 @@ Movement in the chart is similar to the one described in the function **Import**
 * **Ctrl + X** → a confirmation dialog opens and if confirmed all the rectification points are deleted and two new ones are created (as if the rectification just started) – this is useful if points were transferred from a previous rectification but are not wanted
 * **Enter** → the spectrum is rectified and displayed as if it was just loaded. Press **Enter** again to confirm and save the spectrum (as in the **Export** function). Press **Esc** to go back to rectification.
 
+## Clear Cosmics (Ctrl + C)
+Sometimes a spectrum contains noise that can get in the way of measuring it. This function can remove this noise.
+
+When the option is selected, the user is prompted to choose a spectrum to work with. It is then loaded and displayed. One point is always selected as active (similarly to the function **Rectify**) and when the mouse moves, the closest point to it is always selected as active. The active point can be cleared using **Del**. This will calculate a new position for it using hermite polynomials. The deleted point is still visible in a different color and can be restored by selecting the new point (which is highlighted by a different color) and pressing **Insert**. The active point can be moved up and down using **'i'** and **'k'** and a different point can be selected as active using **'n'** and **'m'**. When **Enter** is pressed, the spectrum is cleared and displayed. Pressing **Enter** again confirms the result, **Esc** goes back to the function.
+
 ## MeasureRV (Ctrl + M)
 A file dialog opens where the user specifies which spectrum and .stl files are to be used. There are two lists of .stl files. The first one should be used for all regular measurements, the second one for corrections. The user can also choose to specify the rv step taken by a single button press.
 
 When confirmed, the program will try to load all provided files and display an error message if it fails. If the program fails to find information about rv correction from the spectrum file header, it will display a new dialog asking the user to specify it manually. This can be skipped.
 
-After the dialogs, a special interface appears. On the left side, a part of the spectrum is displayed. This is where the user measures the middle of the line. That is done by moving the blue mirrored part of the spectrum to it's appropriate place using the **Left and Right Arrows**, **‘a’** and **‘d’** or using **Mouse Drag**. Other controls work similarly as described in the function **Import**. The result is saved using **Enter** or **Insert**. That opens up a dialog window prompting for the measurement category which has to be a valid integer and an optional comment. Correction measurements have their category pre-filled. A measurement can be skipped using **Esc**.
+After the dialogs, a special interface appears. On the left side, a part of the spectrum is displayed. This is where the user measures the middle of the line. That is done by moving the blue mirrored part of the spectrum to it's appropriate place using the **Left and Right Arrows**, **‘a’** and **‘d’** or using **Mouse Drag**. The radius that is flipped can be extended by pressing **Tab** or shrunk using **Ctrl + Tab**. Other controls work similarly as described in the function **Import**. The result is saved using **Enter** or **Insert**. That opens up a dialog window prompting for the measurement category which has to be a valid integer and an optional comment. Correction measurements have their category pre-filled. A measurement can be skipped using **Esc** or **End**.
 
 On the right side, there are two lists. The top one corresponds to valid measurements from the provided .stl files. This list can be used to browse through them. The bottom list corresponds to results. By clicking on one of them, they can be edited and saved using **Enter** or saved as a different result using **Insert**. They can also be deleted using **Del** or **Backspace**. Under the lists there is a label showing the rv step. It can be changed in a dialog opened by pressing the button next to the label similarly to the first dialog.
 
