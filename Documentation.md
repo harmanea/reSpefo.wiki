@@ -1,4 +1,4 @@
-# User documentation for the program reSpefo (v0.8.4)
+# User documentation for the program reSpefo (v0.9.0)
 
 All the program's functionality can be accessed through the menu in top-left corner:
 * File
@@ -9,6 +9,10 @@ All the program's functionality can be accessed through the menu in top-left cor
 
    → Quit
 * Tools
+
+   → Fits to Lst
+
+   → Prepare Directory
 
    → Rectify
 
@@ -23,7 +27,7 @@ All the program's functionality can be accessed through the menu in top-left cor
 
    → Extract FITS Header
 
-The currently supported file formats are FITS – Flexible Image Transport System (.fts, .fits, .fit) and ASCII plain-text (.txt, .ascii, no file extension). In the future, the old Spefo formats will be supported as well (.uui, .rui).
+The currently supported file formats are FITS – Flexible Image Transport System (.fts, .fits, .fit) and ASCII plain-text (.txt, .ascii, no file extension). Old Spefo formats are currently partially supported as well (.uui, .rui, .con).
 
 ## Import (Ctrl + I)
 A file selection dialog opens after selecting this option. The user shall select the spectrum file to be imported. When confirmed, the program will attempt to load the file. If it fails to do so, a dialog informing about the situation will be displayed. If the import is successful the spectrum is displayed in a line chart.
@@ -49,6 +53,16 @@ Note: This function is available all the time but it might not make sense to use
 
 ## Quit (Ctrl + Q)
 A confirmation dialog opens. If confirmed, the program is terminated. Otherwise it returns to it’s previous state.
+
+## Fits to Lst
+This function is used to create a new .lst file from a directory of FITS files. As of this version, the user can select a directory, .lst file header and optionally if nested directories should be included as well.
+
+The program will scan the selected directory (and possibly also nested directories) for FITS files. All discovered files will be used to create a table in the .lst file. The program will also try to extract date and time as well as the exposure time of the spectrum and write that information into the created table. All invalid files will be skipped.
+
+Note: Some functionality in the dialog is disabled and will be implemented in the future.
+
+## Prepare Directory
+This function isn't implemented yet.
 
 ## Rectify (Ctrl + R)
 The way rectification works is that the user places rectification points in the chart defining the continuum. The program models and displays the continuum in real-time using hermite polynomials. When confirmed, the flux values of the original spectrum are divided by the values defined by the continuum, therefore transforming them into relative values.
@@ -76,7 +90,7 @@ When the option is selected, the user is prompted to choose a spectrum to work w
 ## MeasureRV (Ctrl + M)
 A file dialog opens where the user specifies which spectrum and .stl files are to be used. There are two lists of .stl files. The first one should be used for all regular measurements, the second one for corrections. The user can also choose to specify the rv step taken by a single button press.
 
-When confirmed, the program will try to load all provided files and display an error message if it fails. If the program fails to find information about rv correction from the spectrum file header, it will display a new dialog asking the user to specify it manually. This can be skipped.
+When confirmed, the program will try to load all provided files and display an error message if it fails. If the program fails to find information about rv correction from the spectrum file header, it will display a new dialog asking the user to specify it manually. There are three options: The user can decide to skip this step, specify correction that is already applied or specify correction that will be applied.
 
 After the dialogs, a special interface appears. On the left side, a part of the spectrum is displayed. This is where the user measures the middle of the line. That is done by moving the blue mirrored part of the spectrum to it's appropriate place using the **Left and Right Arrows**, **‘a’** and **‘d’** or using **Mouse Drag**. The radius that is flipped can be extended by pressing **Tab** or shrunk using **Ctrl + Tab**. Other controls work similarly as described in the function **Import**. The result is saved using **Enter** or **Insert**. That opens up a dialog window prompting for the measurement category which has to be a valid integer and an optional comment. Correction measurements have their category pre-filled. A measurement can be skipped using **Esc** or **End**.
 
