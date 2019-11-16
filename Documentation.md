@@ -1,5 +1,7 @@
 # User documentation for the program reSpefo (v1.0.1)
 
+> Released on the 16th of November 2019, written by Adam Harmanec (adam@harmanec.com)
+
 ReSpefo is a modern refresh of the original program [Spefo](http://stelweb.asu.cas.cz/retarchive/pages/software/spefo/spefo.html), a _"Simple, Yet Powerful Program for One-Dimensional Spectra Analysis"_ originally written in Turbo Pascal. The new version is written in Java using contemporary tools with an improved user interface and functionality.
 
 
@@ -23,11 +25,11 @@ java -jar reSpefo.jar
 
 #### Controls
 
-The communication between the application and the user is done mostly using dialog windows where user can select files, directories or additional settings for the corresponding functionality. Dialogs are usually confirmed by pressing the **OK** button and canceled by pressing the **Cancel** button or by closing the window.
+The communication between the application and the user is mostly carried out using dialog windows where user can select files, directories or additional settings for the corresponding functionality. Dialogs are usually confirmed by pressing the **OK** button and canceled by pressing the **Cancel** button or by closing the window.
 
 For information and debugging purposes, the program also logs messages into the console. Some important messages are also displayed as a pop-up message box.
 
-A big part of the work is done with charts displayed in the main section of the user interface. The chart can be navigated using the mouse and the keyboard. The common controls are as follows:
+A lot of the work is done with charts displayed in the main section of the user interface. The chart can be navigated using the mouse and the keyboard. The common controls are as follows:
 
 | Function            | 1st Control    | 2nd Control             |
 | ------------------- | -------------- | ----------------------- |
@@ -123,25 +125,23 @@ All functions can be launched from the menu but some of them have shortcut keys 
 
 ### Open (Ctrl + O)
 
-This function is used to display and explore individual spectrum files. No changes to the file can be performed.
+This function is used to display and inspect individual spectrum files. No changes to the file can be made.
 
-When selected, the user is prompted to choose a file to open. The chosen spectrum is then displayed as a line chart. The chart can then be navigated as described in the section **Controls**. Additionally, the user can hold **Ctrl** and use mouse **Click and Drag** to draw a rectangle. When released, the view will zoom into the selected area. The current cursor position is shown in the bottom right corner.
+When selected, the user is prompted to choose a file to open. The chosen spectrum is then displayed as a line chart. It can then be navigated as described in the section **Controls**. Additionally, the user can hold **Ctrl** and use mouse **Click and Drag** to draw a rectangle. When released, a zoomed-in view of the selected area is displayed. The current cursor position is shown in the bottom right corner.
 
 
 
 ### Save (Ctrl + S)
 
-This function is complementary to the **Open** function. It saves the file that is currently opened. This may be useful for changing the file format or name.
+This function is complementary to the **Open** function. It saves the file that is currently opened. This can be used to change the file format or name.
 
-When selected, the user is prompted to choose the file destination. The target format is determined seamlessly using the file extension. If there is a file with the same name, a dialog window opens to confirm the overwriting of the original file.
+When selected, the user is prompted to choose the file destination. The target format is determined by the file extension. If there is a file with the same name, a dialog window opens to confirm overwriting of the original file.
 
 **Note:** This function is available at all times but it might not make sense to use it in some situations.
 
-
-
 ### Quit (Ctrl + Q)
 
-This function is used to simply close the application.
+This function is used to close the application.
 
 When selected, a confirmation dialog window opens. If confirmed, the program is terminated. Otherwise it returns to it’s previous state.
 
@@ -149,9 +149,9 @@ When selected, a confirmation dialog window opens. If confirmed, the program is 
 
 ### Fits to Lst
 
-This function is used to create a new `.lst` file from a directory of FITS files.
+This function is used to create a new `.lst` file from a directory containing FITS files.
 
-When selected, a dialog window appears where the user selects a directory to search for FITS files and fills in a header for the new file. Optionally, the user can choose to also search nested directories. The selected directory (and possibly also nested directories) will then be scanned for FITS files. All discovered files will be used to create a table in the new `.lst` file with the provided file header. The program will also try to extract date and time as well as the exposure time of the spectrum and write that information into the created table. All invalid files will be skipped.
+When selected, a dialog window appears where the user selects a directory with desired FITS files and fills in a header for the new file. Optionally, the user can choose to also search nested directories. The selected directory (and possibly also nested directories) will then be scanned for FITS files. All discovered files will be used to create a table in the new `.lst` file with the provided file header. The program will also try to extract date and time as well as the exposure time of the spectrum and write that information into the created table. All invalid files will be skipped.
 
 **Note:** Some functionality in the dialog is disabled and will be implemented in the future.
 
@@ -159,7 +159,7 @@ When selected, a dialog window appears where the user selects a directory to sea
 
 ### Prepare Directory
 
-This function is used to rename a batch of spectra, their `.lst` file and to possibly apply RV correction.
+This function is used to rename a batch of spectra, their `.lst` file and also to apply heliocentric or barycentric RV correction.
 
 When selected, a dialog window opens where the user selects a `.lst`file and a prefix for the new file names. Optionally, the user can choose to also apply RV correction. The `.lst` file is then loaded and all files in the file table are renamed using the file name prefix and their table index. If selected, the RV correction associated with each table row is also applied to the spectrum files. Finally, the `.lst` file is also renamed using the file name prefix.
 
@@ -171,7 +171,7 @@ When selected, a dialog window opens where the user selects a `.lst`file and a p
 
 This function is used to apply heliocentric RV correction specified in a `.lst` file to the actual spectrum files.
 
-When selected, the user is prompted to select a `.lst` file. The file is then loaded and for each table entry the specified RV correction is applied to the respective spectrum file. If a different RV correction is already applied to a spectrum file, then the difference between the value in the table and in the file is calculated and applied instead. Physical spectrum files are searched for based on the `.lst` file name prefix and their table index.
+When selected, the user is prompted to select a `.lst` file. The file is then loaded and for each table entry the specified RV correction is applied to the respective spectrum file. If a different RV correction is already applied to a spectrum file, then the difference between the value in the table and in the file is calculated and applied instead. Physical spectrum files are searched by their `.lst` file name prefix and by their table index.
 
 **Note:** This function will only apply RV corrections to FITS files.
 
@@ -239,7 +239,7 @@ The continuum selection is confirmed by pressing **Enter**. That will rectify an
 
 ### Clear Cosmics
 
-This function is used to remove noise or faulty pixels from a spectrum file.
+This function is used to remove excessive noise or bad pixels from a spectrum file.
 
 When selected, the user is prompted to select a spectrum file. The spectrum is then loaded and displayed in a scatter chart. One of the points is always considered to be active and is displayed in a different color. When a mouse moves, the closest point to it is selected as the active one. Unwanted points can be cleared and the program will calculate a new position for them using Hermite polynomials. The deleted points are still visible and displayed in a different color and can be restored. Points that weren't cleared can be moved up or down to help smoothing out large cleared areas.
 
@@ -264,27 +264,27 @@ This function is used to measure radial velocity on spectrum files.
 
 When selected, a dialog window appears where the user selects the measured spectrum file and two lists of `.stl` files. The first one is for regular measurements and the second one is for measuring telluric lines. The user can also choose to specify a fixed value for the RV step. When the dialog is confirmed, the program tries to determine the RV correction of the spectrum file. If it can't find it, the user is prompted to insert it in manually.
 
-The files are then loaded and a part of the spectrum as well as a mirrored part of it is displayed in a line chart on the left. This is where the user measures the center of the line by aligning the mirrored part. When the measurement is confirmed, a new dialog appears where the user selects a category and optionally a comment. Correction measurements have their category predefined.
+The files are then loaded and a part of the spectrum as well as a flipped part of it is displayed in a line chart on the left. This is where the user measures the center or any other region of the line profile by aligning the original and flipped lines. When the measurement is confirmed, a new dialog appears where the user selects a category and optionally a comment. Correction measurements have their category predefined.
 
 The chart can then be navigated as described in the section **Controls** with some exceptions and additions:
 
-| Control                  | Action                              |
-| ------------------------ | ----------------------------------- |
-| **Arrow Left** or **A**  | Move the mirrored part to the left  |
-| **Arrow Right** or **D** | Move the mirrored part to the right |
-| **Click and Drag**       | Move the mirrored part              |
-| **Tab**                  | Expand the mirrored radius          |
-| **Ctrl + Tab**           | Shrink the mirrored radius          |
-| **Enter** or **Insert**  | Confirm measurement                 |
-| **Escape** or **End**    | Move to the next measurement        |
+| Control                  | Action                             |
+| ------------------------ | ---------------------------------- |
+| **Arrow Left** or **A**  | Move the flipped part to the left  |
+| **Arrow Right** or **D** | Move the flipped part to the right |
+| **Click and Drag**       | Move the flipped part              |
+| **Tab**                  | Expand the flipped radius          |
+| **Ctrl + Tab**           | Shrink the flipped radius          |
+| **Enter** or **Insert**  | Confirm measurement                |
+| **Escape** or **End**    | Move to the next measurement       |
 
 
 
-On the right side, there are two lists. The top one corresponds to valid measurements from the provided `.stl` files. This list can be used to browse through them. The bottom list corresponds to results. By clicking on one of them, they can be edited and saved using **Enter** or saved as a different result using **Insert**. They can also be deleted using **Delete** or **Backspace**.
+On the right side, there are two lists. The top one corresponds to valid measurements from the provided `.stl` files. This list can be used to browse through them. The bottom list corresponds to results. By clicking on one of them, one can edit and save them using **Enter** or save them as a different result using **Insert**. They can also be deleted using **Delete** or **Backspace**.
 
 Under the lists there is a label showing the RV step. It can be changed in a dialog window opened by pressing the button **...** next to the label.
 
-When the last point is measured, the whole spectrum is displayed with points showing measurement points locations. By pressing **Enter**, the results are confirmed and saved into a `.rvr`  file. This can also be done using the button on the bottom right.
+When the last item from the list is measured, the whole spectrum is displayed with points showing the locations of all RV settings. By pressing **Enter**, the results are confirmed and saved into a `.rvr`  file. This can also be done using the button on the bottom right.
 
 
 
@@ -306,7 +306,7 @@ This function is used to convert Chiron FITS files to Ascii format and extract t
 
 When selected, the user is prompted to choose a spectrum file. The file will then be loaded and converted to Ascii. It's header will be saved into a separate `.header` file.
 
-**Note:** This function was created for a very limited use case, use with caution.
+**Note:** This function was created for one specific spectrograph, use with caution.
 
 
 
@@ -314,7 +314,7 @@ When selected, the user is prompted to choose a spectrum file. The file will the
 
 This function is used to extract the header from a FITS file.
 
-When selected, the user is prompted to choose a spectrum file. The file will then be loaded and it's header will be save into a new `.header` file.
+When selected, the user is prompted to choose a spectrum file. The file will then be loaded and it's header will be saved into a new `.header` file.
 
 The new file is a plain text formatted file which can be easily opened and inspected in a text editor.
 
@@ -329,5 +329,3 @@ This program is still in active development and may contain bugs or crash unexpe
 Any and all feedback is greatly appreciated.
 
 Software is distributed under [EPL 2.0](https://www.eclipse.org/legal/epl-2.0/).
-
-This is version 1 of the documentation.
