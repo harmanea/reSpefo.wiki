@@ -1,9 +1,8 @@
-# User documentation for the program reSpefo (v1.0.1)
+# User documentation for the program reSpefo (v1.0.5)
 
-> Released on the 16th of November 2019, written by Adam Harmanec (adam@harmanec.com)
+> Released on the 29th of February 2020, written by Adam Harmanec (adam@harmanec.com)
 
 ReSpefo is a modern refresh of the original program [Spefo](http://stelweb.asu.cas.cz/retarchive/pages/software/spefo/spefo.html), a _"Simple, Yet Powerful Program for One-Dimensional Spectra Analysis"_ originally written in Turbo Pascal. The new version is written in Java using contemporary tools with an improved user interface and functionality.
-
 
 ## Using ReSpefo
 
@@ -99,9 +98,9 @@ All the program's functionality can be accessed through the menu in top-left cor
 
   → Convert
 
-  ​		→ to Ascii
+  ​      → to Ascii
 
-  ​		→ to FITS
+  ​      → to FITS
 
 * **Extra**
 
@@ -203,9 +202,9 @@ This function is used to compare two spectrum files and measure their difference
 
 When selected, the user is prompted to consequently select two spectrum files. They will then be displayed in a line chart with different colors.
 
-The chart can then be navigated as described in the section **Controls**. Additionally, the user can use the keys **I**, **J**, **K** and **L** to move the second line up, left, down and right respectively.
+The chart can then be navigated as described in the section **Controls**. Additionally, the user can use the keys  **J** and **L** to move the second line left and right and the keys **I** and **K** to scale the second line vertically.
 
-Information about the shift can be viewed in the bottom bar. It can also be adjusted using the **+** and **-** buttons or set to an exact value using the **Set Values** button. The **Reset** button sets the shift values to zero.
+Information about the x-shift in units of radial velocity and about the y-scale can be viewed in the bottom bar. It can also be adjusted using the **+** and **-** buttons or set to an exact value using the **Set Values** button. The **Reset** button sets the shift and scale values to zero and one.
 
 
 
@@ -284,7 +283,7 @@ On the right side, there are two lists. The top one corresponds to valid measure
 
 Under the lists there is a label showing the RV step. It can be changed in a dialog window opened by pressing the button **...** next to the label.
 
-When the last item from the list is measured, the whole spectrum is displayed with points showing the locations of all RV settings. By pressing **Enter**, the results are confirmed and saved into a `.rvr`  file. This can also be done using the button on the bottom right.
+When the last item from the list is measured, the whole spectrum is displayed with points showing the locations of all RV settings. By pressing **Enter**, the results are confirmed and saved into a `.rvr`  file. This can also be done using the button on the bottom right. If a `.rvr` file already exists, it can be overridden or appended to.
 
 
 
@@ -296,7 +295,9 @@ When the last item from the list is measured, the whole spectrum is displayed wi
 
 This function is used to convert individual or multiple files to different formats.
 
-When one of the options is selected, the user is prompted to select a file or multiple files. They will then be converted to the chosen format. They will retain their original folder and file name (except for the file extension). Files that couldn't be opened or converted are skipped. 
+When one of the options is selected, a dialog window appears where the user selects a file or multiple files as well as the desired file extension. Optionally, the user can choose the option to adjust the file values for the difference between the computed and measured RV correction. The files will then be converted to the chosen format with the chosen file extension and if selected, they're values will be adjusted. They will retain their original folder and file name (except for the file extension). Files that couldn't be opened or converted are skipped. 
+
+**Note:** This function will overwrite any files with the same name.
 
 
 
