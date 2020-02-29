@@ -230,7 +230,7 @@ The chart can then be navigated as described in the section **Controls**. Additi
 | **P**           | Adjust the view so that the active point is in the center    |
 | **Ctrl + X**    | Remove all rectification points                              |
 
-The continuum selection is confirmed by pressing **Enter**. That will rectify and display the spectrum as if it was just loaded. Pressing **Enter** again confirms and saves the spectrum. Pressing **Escape** returns the chart to the continuum selection.
+The continuum selection is confirmed by pressing **Enter**. That will rectify and display the spectrum with a line corresponding to relative intensity of one. The auxiliary line can be hidden or shown again by pressing **Tab**. Pressing **Enter** again confirms and saves the spectrum. Pressing **Escape** returns the chart to the continuum selection.
 
 **Note:**  If the new point after using **N** or **M** isn't visible, the view will also move so that it is in the center.
 
